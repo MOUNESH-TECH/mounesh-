@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mounesh T — Cybersecurity Portfolio</title>
+  <meta name="description" content="Portfolio of Mounesh T — Cybersecurity specialist. Ethical hacking, network security and digital forensics." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🔐</text></svg>">
+  <style>
+    :root {
+      --bg1: #040d1a;
+      --bg2: #0c1445;
+      --accent1: #00ffe1;
+      --accent2: #6a5cff;
+      --accent3: #ff2cfb;
+      --text: #e6eef6;
+      --muted: #9ca9c9;
+      --card: rgba(255, 255, 255, 0.06);
+      --glass: rgba(255, 255, 255, 0.08);
+      --radius: 16px;
+      --ff: 'Poppins', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--ff);
+      background: radial-gradient(circle at top left, var(--bg2), var(--bg1));
+      color: var(--text);
+      padding: 32px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    a { color: var(--accent1); text-decoration: none; }
+
+    .wrap { max-width: 1150px; width: 100%; }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3), inset 0 0 15px rgba(255,255,255,0.05);
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 25px rgba(0,255,200,0.3), 0 0 40px rgba(138,43,226,0.2);
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(0,255,200,0.1), rgba(138,43,226,0.1));
+    }
+    .hero h1 {
+      font-size: 28px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0 0 8px 0;
+    }
+    .lead { color: var(--muted); }
+
+    .meta .pill {
+      background: var(--glass);
+      border-radius: 999px;
+      padding: 8px 12px;
+      margin: 4px;
+      display: inline-block;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      color: #04101f;
+      box-shadow: 0 0 20px rgba(0,255,200,0.4);
+      transition: all 0.3s;
+    }
+    .btn:hover {
+      box-shadow: 0 0 30px rgba(255,0,255,0.4);
+      transform: scale(1.05);
+    }
+
+    .profile {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .avatar {
+      width: 90px; height: 90px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent3));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; color: #fff;
+      box-shadow: 0 0 20px rgba(106,92,255,0.6);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 28px;
+    }
+    .section h2 {
+      font-size: 18px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .about p, .skills p { color: var(--muted); }
+
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill {
+      background: linear-gradient(90deg, rgba(0,255,200,0.1), rgba(106,92,255,0.1));
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--accent1);
+      font-size: 13px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .project {
+      padding: 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(0,0,0,0.2));
+    }
+
+    .certificate {
+      text-align: center;
+    }
+    .certificate img {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 12px;
+      margin-top: 10px;
+      box-shadow: 0 0 25px rgba(0,255,200,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .certificate img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 35px rgba(255,0,255,0.4);
+    }
+
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    input, textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 10px;
+      color: var(--text);
+      border-radius: 8px;
+    }
+
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 950px) {
+      header, main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header>
+      <div class="hero card">
+        <h1>Mounesh T — Cybersecurity Specialist</h1>
+        <p class="lead">Protecting systems through ethical hacking, penetration testing, and digital forensics.</p>
+        <div class="meta">
+          <span class="pill">B.E. Cyber Security</span>
+          <span class="pill">Penetration Testing</span>
+          <span class="pill">Ethical Hacking</span>
+        </div>
+        <div style="margin-top:16px;">
+          <a href="#contact" class="btn">Contact</a>
+          <a href="#projects" class="btn" style="background:transparent;border:1px solid var(--accent1);color:var(--accent1)">Projects</a>
+        </div>
+      </div>
+
+      <aside class="profile card">
+        <div class="avatar">M</div>
+        <div>
+          <h3>Mounesh T</h3>
+          <p>Cybersecurity • Ethical Hacking • Digital Forensics</p>
+          <p style="color:var(--muted)">Location: India</p>
+        </div>
+      </aside>
+    </header>
+
+    <!-- Main -->
+    <main>
+      <section class="content">
+        <div class="card about section">
+          <h2>About</h2>
+          <p>Hi, I'm Mounesh T, a cybersecurity practitioner passionate about securing networks and discovering vulnerabilities. I aim to protect digital infrastructure through proactive security measures.</p>
+        </div>
+
+        <div class="card skills section">
+          <h2>Skills</h2>
+          <div class="skill-list">
+            <span class="skill">Ethical Hacking</span>
+            <span class="skill">Penetration Testing</span>
+            <span class="skill">Network Security</span>
+            <span class="skill">Digital Forensics</span>
+            <span class="skill">Python</span>
+            <span class="skill">Kali Linux</span>
+            <span class="skill">Incident Response</span>
+          </div>
+        </div>
+
+       
+
+        <div class="card projects section" id="projects">
+          <h2>Projects</h2>
+          <div class="projects-grid">
+            <div class="project">
+              <h3>Web Application Security</h3>
+              <p style="color:var(--muted)">Conducted vulnerability testing and recommended secure coding practices.</p>
+            </div>
+            <div class="project">
+              <h3>Network Audit</h3>
+              <p style="color:var(--muted)">Performed a comprehensive audit and improved firewall rules.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card contact section" id="contact">
+          <h2>Contact</h2>
+          <p style="color:var(--muted);margin-bottom:10px">Email or use the form below. For sensitive engagements, prefer encrypted email or scheduled call.</p>
+          <form onsubmit="submitForm(event)">
+            <input type="text" id="name" name="name" placeholder="Mounesh T" required>
+            <input type="email" id="email" name="email" placeholder="mounesh4721@gmail.com" required>
+            <input type="text" id="subject" name="subject" placeholder="Subject" required>
+            <textarea id="message" name="message" rows="5" placeholder="Message / brief about your project" required></textarea>
+            <button type="submit">Send Email</button>
+          </form>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> Mounesh T • Cybersecurity Portfolio</p>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function submitForm(e){
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('name').value.trim());
+      const email = encodeURIComponent(document.getElementById('email').value.trim());
+      const subject = encodeURIComponent(document.getElementById('subject').value.trim());
+      const message = encodeURIComponent(document.getElementById('message').value.trim() + "\n\n--\nFrom: " + name + " (" + email + ")");
+      const recipient = "youremail@example.com";
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${message}`;
+    }
+  </script>
+</body>
+</html>
