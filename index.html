@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Mounesh T — Cybersecurity Portfolio</title>
-  <meta name="description" content="Portfolio of Mounesh T — Cybersecurity specialist. Ethical hacking, network security and digital forensics." />
+  <title>Mounesh — Cybersecurity Portfolio</title>
+  <meta name="description" content="Portfolio of Mounesh — Cybersecurity student. Ethical hacking, network security and digital forensics." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🔐</text></svg>">
   <style>
     :root {
@@ -117,7 +117,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .about p, .skills p { color: var(--muted); }
+    .about p, .skills p, .achievements p { color: var(--muted); } 
 
     .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
     .skill {
@@ -139,20 +139,33 @@
       background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(0,0,0,0.2));
     }
 
-    .certificate {
-      text-align: center;
+    /* Achievements new style */
+    .achievements {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
     }
-    .certificate img {
-      width: 100%;
-      max-width: 480px;
+    .achievement-card {
+      background: linear-gradient(135deg, rgba(0,255,200,0.2), rgba(106,92,255,0.2));
+      padding: 14px;
       border-radius: 12px;
-      margin-top: 10px;
-      box-shadow: 0 0 25px rgba(0,255,200,0.3);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 0 15px rgba(0,255,200,0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
     }
-    .certificate img:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 35px rgba(255,0,255,0.4);
+    .achievement-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 0 25px rgba(255,0,255,0.4);
+    }
+    .achievement-card h4 {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+      color: var(--accent1);
+    }
+    .achievement-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
     }
 
     .contact form {
@@ -186,8 +199,8 @@
     <!-- Header -->
     <header>
       <div class="hero card">
-        <h1>Mounesh T — Cybersecurity Specialist</h1>
-        <p class="lead">Protecting systems through ethical hacking, penetration testing, and digital forensics.</p>
+        <h1>Mounesh — Cybersecurity Student</h1>
+        <p class="lead">Aspiring to protect systems through ethical hacking, penetration testing, and digital forensics.</p>
         <div class="meta">
           <span class="pill">B.E. Cyber Security</span>
           <span class="pill">Penetration Testing</span>
@@ -202,7 +215,7 @@
       <aside class="profile card">
         <div class="avatar">M</div>
         <div>
-          <h3>Mounesh T</h3>
+          <h3>Mounesh</h3>
           <p>Cybersecurity • Ethical Hacking • Digital Forensics</p>
           <p style="color:var(--muted)">Location: India</p>
         </div>
@@ -214,7 +227,7 @@
       <section class="content">
         <div class="card about section">
           <h2>About</h2>
-          <p>Hi, I'm Mounesh T, a cybersecurity practitioner passionate about securing networks and discovering vulnerabilities. I aim to protect digital infrastructure through proactive security measures.</p>
+          <p>Hi, I'm Mounesh, a cybersecurity student passionate about securing networks and discovering vulnerabilities. I aim to protect digital infrastructure through proactive security measures.</p>
         </div>
 
         <div class="card skills section">
@@ -230,7 +243,25 @@
           </div>
         </div>
 
-       
+        <!-- New Achievements -->
+        <div class="achievements section">
+          <div class="achievement-card">
+            <h4>Cybersecurity Hackathon Winner</h4>
+            <p>Secured 2nd place at the National Cyber Hackathon 2024</p>
+          </div>
+          <div class="achievement-card">
+            <h4>Certified Ethical Hacker</h4>
+            <p>Completed CEH certification and practical labs</p>
+          </div>
+          <div class="achievement-card">
+            <h4>Research Publication</h4>
+            <p>Published research on Malware Analysis in Tech Journal</p>
+          </div>
+          <div class="achievement-card">
+            <h4>Open Source Contribution</h4>
+            <p>Contributed to cybersecurity tools on GitHub</p>
+          </div>
+        </div>
 
         <div class="card projects section" id="projects">
           <h2>Projects</h2>
@@ -241,7 +272,7 @@
             </div>
             <div class="project">
               <h3>Network Audit</h3>
-              <p style="color:var(--muted)">Performed a comprehensive audit and improved firewall rules.</p>
+              <p style="color:var(--muted)">Performed segmentation and firewall review to harden network infrastructure.</p>
             </div>
           </div>
         </div>
@@ -250,10 +281,9 @@
       <aside>
         <div class="card contact section" id="contact">
           <h2>Contact</h2>
-          <p style="color:var(--muted);margin-bottom:10px">Email or use the form below. For sensitive engagements, prefer encrypted email or scheduled call.</p>
           <form onsubmit="submitForm(event)">
-            <input type="text" id="name" name="name" placeholder="Mounesh T" required>
-            <input type="email" id="email" name="email" placeholder="mounesh4721@gmail.com" required>
+            <input type="text" id="name" name="name" placeholder="Mounesh" required>
+            <input type="email" id="email" name="email" placeholder="mounesh@example.com" required>
             <input type="text" id="subject" name="subject" placeholder="Subject" required>
             <textarea id="message" name="message" rows="5" placeholder="Message / brief about your project" required></textarea>
             <button type="submit">Send Email</button>
@@ -263,7 +293,7 @@
     </main>
 
     <footer>
-      <p>© <span id="year"></span> Mounesh T • Cybersecurity Portfolio</p>
+      <p>© <span id="year"></span> Mounesh • Cybersecurity Portfolio</p>
     </footer>
   </div>
 
@@ -275,7 +305,7 @@
       const email = encodeURIComponent(document.getElementById('email').value.trim());
       const subject = encodeURIComponent(document.getElementById('subject').value.trim());
       const message = encodeURIComponent(document.getElementById('message').value.trim() + "\n\n--\nFrom: " + name + " (" + email + ")");
-      const recipient = "youremail@example.com";
+      const recipient = "mounesh4721@gmail.com";
       window.location.href = `mailto:${recipient}?subject=${subject}&body=${message}`;
     }
   </script>
